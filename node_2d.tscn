@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://qonim166xp2y"]
+
+[ext_resource type="Script" uid="uid://b4lbwc6olqexb" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://b51nmxnu4e3wh" path="res://control.gd" id="2_0hol4"]
+[ext_resource type="Texture2D" uid="uid://c8smp5ruta2gm" path="res://test.png" id="2_epypp"]
+[ext_resource type="Script" uid="uid://ds45ctl0pmdpp" path="res://inside_the_note.gd" id="4_0hol4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wtcfe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_epypp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0hol4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="Theme" id="Theme_rj586"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_epypp")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_0hol4")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_q6r6c")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_kdubu")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_d21ai")
+
+[sub_resource type="LabelSettings" id="LabelSettings_q6r6c"]
+font_size = 40
+
+[node name="Node2D" type="Node2D" unique_id=1710538299]
+script = ExtResource("1_wtcfe")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1534499286]
+modulate = Color(0.8042317, 0.73859704, 0.46162343, 1)
+visibility_layer = 16
+position = Vector2(492.00003, 604)
+scale = Vector2(982.2935, 1203.4613)
+mesh = SubResource("BoxMesh_wtcfe")
+
+[node name="Menu" type="Control" parent="." unique_id=686545426]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 425.0
+offset_right = 64.0
+offset_bottom = 425.0
+script = ExtResource("2_0hol4")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu" unique_id=1651398388]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -201.0
+offset_right = 883.0
+offset_bottom = 768.0
+theme = SubResource("Theme_rj586")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/ScrollContainer" unique_id=222289810]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="TextureRect" type="TextureRect" parent="Menu/ScrollContainer/VBoxContainer" unique_id=1073752800]
+layout_mode = 2
+texture = ExtResource("2_epypp")
+
+[node name="Label" type="Label" parent="Menu/ScrollContainer/VBoxContainer/TextureRect" unique_id=96731172]
+modulate = Color(0.6296619, 0.9775848, 0.6491392, 1)
+layout_mode = 0
+offset_left = 6.0
+offset_right = 71.0
+offset_bottom = 62.0
+text = "1
+"
+label_settings = SubResource("LabelSettings_q6r6c")
+
+[node name="DeleteButton" type="Button" parent="Menu/ScrollContainer/VBoxContainer/TextureRect" unique_id=830359014]
+visible = false
+layout_mode = 0
+offset_left = 230.0
+offset_top = 6.76
+offset_right = 329.0
+offset_bottom = 58.760002
+text = "Delete"
+
+[node name="CreateButton" type="Button" parent="Menu" unique_id=1189869266]
+layout_mode = 0
+offset_left = 227.0
+offset_top = -403.0
+offset_right = 356.0
+offset_bottom = -361.0
+text = "Create
+"
+
+[node name="InsideTheNote" type="Control" parent="." unique_id=496786708]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 974.0
+offset_bottom = 1194.0
+script = ExtResource("4_0hol4")
+
+[node name="TextEdit" type="TextEdit" parent="InsideTheNote" unique_id=329608795]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 288.0
+offset_right = 903.0
+offset_bottom = 1140.0
+
+[node name="SaveButton" type="Button" parent="InsideTheNote" unique_id=505824008]
+modulate = Color(0.59184647, 0.6857498, 0.49489433, 1)
+layout_mode = 0
+offset_left = 829.0
+offset_top = 44.0
+offset_right = 931.0
+offset_bottom = 75.0
+text = "Save as file"
+
+[node name="LoadButton" type="Button" parent="InsideTheNote" unique_id=589487364]
+modulate = Color(0.59184647, 0.6857498, 0.49489433, 1)
+layout_mode = 0
+offset_left = 829.0
+offset_top = 8.0
+offset_right = 931.0
+offset_bottom = 39.0
+text = "Load"
+
+[node name="FileLoad" type="FileDialog" parent="InsideTheNote" unique_id=1775413961]
+title = "Open a File"
+file_mode = 0
+access = 2
+
+[node name="FileSave" type="FileDialog" parent="InsideTheNote" unique_id=1590223022]
+size = Vector2i(515, 300)
+access = 2
+
+[connection signal="pressed" from="InsideTheNote/SaveButton" to="InsideTheNote" method="_SaveButton_Pressed"]
+[connection signal="pressed" from="InsideTheNote/LoadButton" to="InsideTheNote" method="_LoadButton_Pressed"]
+[connection signal="file_selected" from="InsideTheNote/FileLoad" to="InsideTheNote" method="_LoadFile"]
+[connection signal="file_selected" from="InsideTheNote/FileSave" to="InsideTheNote" method="_SaveFile"]
